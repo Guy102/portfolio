@@ -1,11 +1,11 @@
 // ===== פרטי קשר — למלא כאן. שדה ריק = לא יוצג באתר =====
 const CONTACT = {
-  whatsapp: "",   // מספר בפורמט בינלאומי בלי + ובלי מקפים, למשל 972501234567
-  email: "",      // למשל name@example.com
-  instagram: "",  // שם משתמש בלי @
+  whatsapp: "972543977665", // מספר בפורמט בינלאומי בלי + ובלי מקפים, למשל 972501234567
+  email: "guy952006@gmail.com", // למשל name@example.com
+  instagram: "guy_ohayonf", // שם משתמש בלי @
 };
 
-// ===== התמונות. cat: landscape | aerial | people | product =====
+// ===== התמונות. cat: landscape | aerial | people | street | product =====
 const PHOTOS = [
   { id: 1,  cat: "landscape", cap: "שביל אל הפסגות, דולומיטים" },
   { id: 7,  cat: "aerial",    cap: "חוף טורקיז מלמעלה" },
@@ -24,6 +24,36 @@ const PHOTOS = [
   { id: 10, cat: "landscape", cap: "אחו מול הסקיליאר" },
   { id: 17, cat: "people",    cap: "דלת 169, רומא" },
   { id: 11, cat: "people",    cap: "שקט ליד המאגר" },
+  { id: 21, cat: "landscape", cap: "השתקפות, לאגו די קרצה" },
+  { id: 28, cat: "street",    cap: "שומר בכניסה, ברצלונה" },
+  { id: 33, cat: "people",    cap: "פנים" },
+  { id: 25, cat: "landscape", cap: "פרות היילנד מול הדולומיטים" },
+  { id: 26, cat: "street",    cap: "מטרייה מול אורסנמיקלה, פירנצה" },
+  { id: 34, cat: "people",    cap: "קריצה" },
+  { id: 23, cat: "landscape", cap: "פסגה בערפל" },
+  { id: 31, cat: "street",    cap: "קטנוע בתנועה" },
+  { id: 27, cat: "people",    cap: "לבן על אבן" },
+  { id: 35, cat: "street",    cap: "מגדל הקתדרלה, ברצלונה" },
+  { id: 22, cat: "landscape", cap: "בקתה בין האורנים" },
+  { id: 30, cat: "people",    cap: "אוזנייה כתומה" },
+  { id: 24, cat: "street",    cap: "צהוב, פירנצה" },
+  { id: 32, cat: "people",    cap: "צללית מעל ברצלונה" },
+  { id: 29, cat: "street",    cap: "חלון מואר" },
+  { id: 36, cat: "people",    cap: "ידיים פתוחות" },
+];
+
+// ===== סרטונים. wide = סרטון לרוחב =====
+const VIDEOS = [
+  { id: 9,  cap: "פודולסקי, שולחן של דגים" },
+  { id: 1,  cap: "2025 במבט אחד", wide: true },
+  { id: 5,  cap: "בר, קוקטיילים" },
+  { id: 4,  cap: "אילן ספורט" },
+  { id: 7,  cap: "דולומיטים", wide: true },
+  { id: 10, cap: "מספרה" },
+  { id: 6,  cap: "פורטונה, בצק טרי" },
+  { id: 2,  cap: "איה נאפה", wide: true },
+  { id: 8,  cap: "דוד, הופעה חיה" },
+  { id: 3,  cap: "חמישה נופים, מסך אחד" },
 ];
 
 const grid = document.getElementById("grid");
@@ -105,6 +135,39 @@ lb.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 50) show(current + (dx > 0 ? 1 : -1));
   touchX = null;
 });
+
+// ----- סרטונים -----
+const strip = document.getElementById("reel-strip");
+const vbox = document.getElementById("vbox");
+const vbVideo = document.getElementById("vb-video");
+VIDEOS.forEach((v) => {
+  const b = document.createElement("button");
+  b.className = "reel" + (v.wide ? " is-wide" : "");
+  b.setAttribute("aria-label", `צפייה: ${v.cap}`);
+  b.innerHTML = `<video src="video/v${v.id}.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
+    <span class="reel-play" aria-hidden="true">▶</span><span class="reel-cap">${v.cap}</span>`;
+  b.addEventListener("click", () => {
+    vbVideo.src = `video/v${v.id}.mp4`;
+    vbVideo.poster = `video/v${v.id}.jpg`;
+    vbox.showModal();
+    vbVideo.play().catch(() => {});
+  });
+  strip.appendChild(b);
+});
+// מנגנים בשקט רק את מה שעל המסך, כדי לא לטעון את כל הסרטונים בבת אחת
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vio = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    const vid = e.target.querySelector("video");
+    if (e.isIntersecting && !reduceMotion) vid.play().catch(() => {});
+    else vid.pause();
+  });
+}, { threshold: 0.6 });
+strip.querySelectorAll(".reel").forEach((r) => vio.observe(r));
+const closeV = () => vbox.close();
+vbox.querySelector(".lb-close").addEventListener("click", closeV);
+vbox.addEventListener("click", (e) => { if (e.target === vbox) closeV(); });
+vbox.addEventListener("close", () => { vbVideo.pause(); vbVideo.removeAttribute("src"); vbVideo.load(); });
 
 // ----- ניווט -----
 const nav = document.querySelector(".nav");

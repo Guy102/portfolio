@@ -16,6 +16,7 @@
   <a class="brand" href="#top" data-brand>גיא · צילום</a>
   <nav>
     <a href="#work">עבודות</a>
+    <a href="#reels">וידאו</a>
     <a href="#about">עליי</a>
     <a href="#contact" class="nav-cta">להזמנת צילום</a>
   </nav>
@@ -39,10 +40,22 @@
       <button class="chip" data-filter="landscape" role="tab" aria-selected="false">נופים</button>
       <button class="chip" data-filter="aerial" role="tab" aria-selected="false">רחפן</button>
       <button class="chip" data-filter="people" role="tab" aria-selected="false">אנשים</button>
+      <button class="chip" data-filter="street" role="tab" aria-selected="false">רחוב</button>
       <button class="chip" data-filter="product" role="tab" aria-selected="false">מוצר</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="reels" id="reels">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">וידאו ורילס</p>
+      <h2>בתנועה</h2>
+    </div>
+    <p class="reels-hint">לחצו על סרטון כדי לצפות עם סאונד</p>
+  </div>
+  <div class="reel-strip" id="reel-strip"></div>
 </section>
 
 <section class="about" id="about">
@@ -59,6 +72,7 @@
       <li><span>02</span>צילומי רחפן</li>
       <li><span>03</span>פורטרטים וזוגות</li>
       <li><span>04</span>מוצר, אוכל ועסקים</li>
+      <li><span>05</span>וידאו ורילס לרשתות</li>
     </ul>
   </div>
 </section>
@@ -84,6 +98,7 @@
         <option>צילומי רחפן</option>
         <option>פורטרט / זוגי</option>
         <option>מוצר / אוכל / עסק</option>
+        <option>וידאו / רילס</option>
         <option>משהו אחר</option>
       </select>
     </label>
@@ -114,6 +129,11 @@
     <figcaption id="lb-cap"></figcaption>
   </figure>
   <button class="lb-nav lb-next" aria-label="הבאה">‹</button>
+</dialog>
+
+<dialog class="lightbox vbox" id="vbox" aria-label="צפייה בסרטון">
+  <button class="lb-close" aria-label="סגירה">✕</button>
+  <video id="vb-video" controls playsinline></video>
 </dialog>
 
 <script src="app.js"></script>

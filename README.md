@@ -4,7 +4,8 @@
 
 - `index.html` — מבנה הדף: פתיח, גלריה, עליי, יצירת קשר.
 - `styles.css` — העיצוב.
-- `app.js` — רשימת התמונות (`PHOTOS`), פרטי הקשר (`CONTACT`), הגלריה, הלייטבוקס והטופס.
+- `video/` — סרטונים דחוסים (`vN.mp4`) ותמונות שער (`vN.jpg`).
+- `app.js` — רשימת התמונות (`PHOTOS`), הסרטונים (`VIDEOS`), פרטי הקשר (`CONTACT`), הגלריה, הלייטבוקס והטופס.
 - `img/full` (2000px) ו-`img/thumb` (1000px) — התמונות המוקטנות.
 
 ## לעדכן פרטי קשר
@@ -15,6 +16,14 @@
 1. `sips -s format jpeg -s formatOptions 82 -Z 2000 SRC.jpg --out img/full/pN.jpg`
 2. `sips -s format jpeg -s formatOptions 75 -Z 1000 SRC.jpg --out img/thumb/pN.jpg`
 3. להוסיף שורה ל-`PHOTOS` ב-`app.js`.
+
+## להוסיף סרטון
+1. לדחוס ל-MP4 קטן עם תמונת שער (‏`-nostdin` חובה בלולאה, אחרת ffmpeg בולע את רשימת הקבצים):
+   `ffmpeg -nostdin -i src.mov -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)',fps=30" -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart video/vN.mp4`
+   `ffmpeg -nostdin -ss 1 -i video/vN.mp4 -frames:v 1 -q:v 4 video/vN.jpg`
+2. להוסיף שורה ל-`VIDEOS` ב-`app.js`. סרטון לרוחב מקבל `wide: true`.
+
+הסרטונים מתנגנים בשקט רק כשהם על המסך. לחיצה פותחת חלון צפייה עם סאונד.
 
 ## הרצה מקומית
 `python3 -m http.server 8765` ואז http://localhost:8765
