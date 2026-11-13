@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גיא · צילום</title>
+<meta name="description" content="תיק עבודות צילום: נופים, צילומי רחפן, פורטרטים ומוצר. הזמנת צילומים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;700&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" data-brand>גיא · צילום</a>
+  <nav>
+    <a href="#work">עבודות</a>
+    <a href="#about">עליי</a>
+    <a href="#contact" class="nav-cta">להזמנת צילום</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/full/p10.jpg" alt="אחו ירוק, עץ בודד ובקתות עץ מול הרים בעננים" fetchpriority="high">
+  <div class="hero-text">
+    <p class="eyebrow">נופים · רחפן · אנשים</p>
+    <h1>האור הנכון<br>במקום הנכון.</h1>
+    <a href="#work" class="hero-link">לראות את העבודות ↓</a>
+  </div>
+  <p class="hero-caption">דולומיטים, איטליה</p>
+</section>
+
+<section class="work" id="work">
+  <div class="section-head">
+    <h2>עבודות נבחרות</h2>
+    <div class="filters" role="tablist" aria-label="סינון לפי קטגוריה">
+      <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">הכל</button>
+      <button class="chip" data-filter="landscape" role="tab" aria-selected="false">נופים</button>
+      <button class="chip" data-filter="aerial" role="tab" aria-selected="false">רחפן</button>
+      <button class="chip" data-filter="people" role="tab" aria-selected="false">אנשים</button>
+      <button class="chip" data-filter="product" role="tab" aria-selected="false">מוצר</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <figure class="about-img">
+    <img src="img/thumb/p4.jpg" alt="גיא עם תיק גב מול נוף הרים" loading="lazy">
+  </figure>
+  <div class="about-text">
+    <p class="eyebrow">עליי</p>
+    <h2>אני גיא, צלם.</h2>
+    <p>אני מצלם נופים, אנשים ומקומות, מהקרקע ומהאוויר. מהדולומיטים ועד חופי הים התיכון, אני מחפש את הרגע שבו האור, המקום והאדם מתחברים לתמונה אחת.</p>
+    <p>אפשר להזמין אותי לצילומי מסע ותוכן, צילומי רחפן, פורטרטים, וצילומי מוצר ואוכל לעסקים.</p>
+    <ul class="services">
+      <li><span>01</span>צילומי נוף ומסע</li>
+      <li><span>02</span>צילומי רחפן</li>
+      <li><span>03</span>פורטרטים וזוגות</li>
+      <li><span>04</span>מוצר, אוכל ועסקים</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-intro">
+    <p class="eyebrow">יצירת קשר</p>
+    <h2>בואו נצלם יחד.</h2>
+    <p>ספרו לי מה אתם צריכים, ואחזור אליכם עם הצעה.</p>
+    <div class="direct" id="direct"></div>
+  </div>
+
+  <form class="form" id="form" novalidate>
+    <label>שם
+      <input name="name" required autocomplete="name">
+    </label>
+    <label>טלפון או אימייל
+      <input name="reach" required autocomplete="email">
+    </label>
+    <label>סוג הצילום
+      <select name="type">
+        <option>צילומי נוף ומסע</option>
+        <option>צילומי רחפן</option>
+        <option>פורטרט / זוגי</option>
+        <option>מוצר / אוכל / עסק</option>
+        <option>משהו אחר</option>
+      </select>
+    </label>
+    <label>תאריך משוער <span class="opt">(לא חובה)</span>
+      <input name="date" type="date">
+    </label>
+    <label class="full">ספרו לי על הצילום
+      <textarea name="msg" rows="4" required></textarea>
+    </label>
+    <div class="full form-actions">
+      <button type="submit" class="btn" data-via="whatsapp">שליחה בוואטסאפ</button>
+      <button type="submit" class="btn btn-ghost" data-via="email">שליחה במייל</button>
+    </div>
+    <p class="form-status full" id="status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<footer class="footer">
+  <span data-brand>גיא · צילום</span>
+  <span>© <span id="year"></span> כל הזכויות על התמונות שמורות</span>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="תצוגת תמונה">
+  <button class="lb-close" aria-label="סגירה">✕</button>
+  <button class="lb-nav lb-prev" aria-label="הקודמת">›</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" aria-label="הבאה">‹</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
