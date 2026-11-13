@@ -75,7 +75,11 @@ document.querySelectorAll(".chip").forEach((chip) => {
 function show(i) {
   current = (i + visible.length) % visible.length;
   const p = visible[current];
-  lbImg.src = `img/full/p${p.id}.jpg`;
+  // קודם המוקטנת (כבר בזיכרון), ואז הגדולה כשהיא נטענת
+  lbImg.src = `img/thumb/p${p.id}.jpg`;
+  const full = new Image();
+  full.onload = () => { if (visible[current] === p) lbImg.src = full.src; };
+  full.src = `img/full/p${p.id}.jpg`;
   lbImg.alt = p.cap;
   lbCap.textContent = p.cap;
 }

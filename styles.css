@@ -55,7 +55,7 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 .hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
 .hero img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  animation: heroIn 2.4s var(--ease) both;
+  animation: heroIn 1.6s var(--ease) both;
 }
 .hero::after {
   content: ""; position: absolute; inset: 0;
@@ -63,7 +63,7 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 }
 .hero-text {
   position: absolute; z-index: 1; inset: auto var(--gutter) clamp(48px, 10vh, 110px) var(--gutter);
-  animation: rise 1.2s .4s var(--ease) both;
+  animation: rise 1s .3s var(--ease) both;
 }
 .hero h1 { font-size: clamp(46px, 9vw, 128px); font-weight: 300; letter-spacing: -.01em; }
 .hero-link { display: inline-block; margin-top: 28px; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
