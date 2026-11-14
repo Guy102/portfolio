@@ -27,14 +27,18 @@
   <div class="hero-text">
     <p class="eyebrow">נופים · רחפן · אנשים</p>
     <h1>האור הנכון<br>במקום הנכון.</h1>
-    <a href="#work" class="hero-link">לראות את העבודות ↓</a>
+    <p class="hero-sub">צילום ווידאו לעסקים, מסעדות, מותגים ואנשים. תוכן שנראה ברמה של מה שאתם באמת.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">בואו נעבוד יחד</a>
+      <a href="#work" class="hero-link">לראות את העבודות ↓</a>
+    </div>
   </div>
   <p class="hero-caption">דולומיטים, איטליה</p>
 </section>
 
 <section class="work" id="work">
   <div class="section-head">
-    <h2>עבודות נבחרות</h2>
+    <h2>עבודות נבחרות <span class="count" id="photo-count"></span></h2>
     <div class="filters" role="tablist" aria-label="סינון לפי קטגוריה">
       <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">הכל</button>
       <button class="chip" data-filter="landscape" role="tab" aria-selected="false">נופים</button>
@@ -51,7 +55,7 @@
   <div class="section-head">
     <div>
       <p class="eyebrow">וידאו ורילס</p>
-      <h2>בתנועה</h2>
+      <h2>בתנועה <span class="count" id="video-count"></span></h2>
     </div>
     <p class="reels-hint">לחצו על סרטון כדי לצפות עם סאונד</p>
   </div>
@@ -77,6 +81,26 @@
   </div>
 </section>
 
+<section class="process" id="process">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">איך זה עובד</p>
+      <h2>מהרעיון ועד התוצאה</h2>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><span>01</span><h3>שיחת היכרות</h3><p>מבינים מה העסק צריך, מה המטרה של התוכן ואיפה הוא יעלה.</p></li>
+    <li><span>02</span><h3>קונספט ותכנון</h3><p>לוקיישן, שעה של אור טוב, רשימת שוטים ורפרנסים, כדי שיום הצילום יהיה מדויק.</p></li>
+    <li><span>03</span><h3>יום צילום</h3><p>סטילס, וידאו ורחפן באותו יום, לפי מה שסיכמנו.</p></li>
+    <li><span>04</span><h3>עריכה ומסירה</h3><p>עריכה, צבע וסאונד, סבב תיקונים, ותמונות וסרטונים מוכנים לרשתות ולאתר.</p></li>
+  </ol>
+</section>
+
+<section class="statement">
+  <p>אני יוצר תוכן שגורם למקום, למוצר ולאנשים שלכם <em>להיראות בדיוק כמו שהם מרגישים.</em></p>
+  <a href="#contact" class="btn">לקביעת שיחה</a>
+</section>
+
 <section class="contact" id="contact">
   <div class="contact-intro">
     <p class="eyebrow">יצירת קשר</p>
@@ -94,12 +118,8 @@
     </label>
     <label>סוג הצילום
       <select name="type">
-        <option>צילומי נוף ומסע</option>
-        <option>צילומי רחפן</option>
-        <option>פורטרט / זוגי</option>
-        <option>מוצר / אוכל / עסק</option>
-        <option>וידאו / רילס</option>
-        <option>משהו אחר</option>
+        <option>וידאו</option>
+        <option>סטילס</option>
       </select>
     </label>
     <label><span>תאריך משוער <span class="opt">(לא חובה)</span></span>

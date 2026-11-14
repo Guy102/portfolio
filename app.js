@@ -177,12 +177,18 @@ onScroll();
 
 // ----- פרטי קשר ישירים -----
 const direct = document.getElementById("direct");
+// אייקונים כ-SVG בתוך הקוד: בלי ספרייה חיצונית, והצבע נלקח מ-currentColor
+const ICONS = {
+  whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.81.83-3.01-.2-.31a8.2 8.2 0 1 1 6.94 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.37-2.95c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42l-.75-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.65c1.54.67 2.15.72 2.92.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.11-.22-.17-.47-.3Z"/></svg>`,
+  email: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>`,
+  instagram: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>`,
+};
 const links = [];
-if (CONTACT.whatsapp) links.push(["וואטסאפ", `https://wa.me/${CONTACT.whatsapp}`, "+" + CONTACT.whatsapp]);
-if (CONTACT.email) links.push(["אימייל", `mailto:${CONTACT.email}`, CONTACT.email]);
-if (CONTACT.instagram) links.push(["אינסטגרם", `https://instagram.com/${CONTACT.instagram}`, "@" + CONTACT.instagram]);
+if (CONTACT.whatsapp) links.push(["whatsapp", "וואטסאפ", `https://wa.me/${CONTACT.whatsapp}`, "+" + CONTACT.whatsapp]);
+if (CONTACT.email) links.push(["email", "אימייל", `mailto:${CONTACT.email}`, CONTACT.email]);
+if (CONTACT.instagram) links.push(["instagram", "אינסטגרם", `https://instagram.com/${CONTACT.instagram}`, "@" + CONTACT.instagram]);
 direct.innerHTML = links.length
-  ? links.map(([l, h, s]) => `<a href="${h}" target="_blank" rel="noopener">${l} <small>${s}</small></a>`).join("")
+  ? links.map(([k, l, h, s]) => `<a href="${h}" target="_blank" rel="noopener"><span class="d-label"><span class="d-icon">${ICONS[k]}</span>${l}</span><small>${s}</small></a>`).join("")
   : `<p class="pending">פרטי הקשר יופיעו כאן בקרוב.</p>`;
 
 // ----- טופס -----
@@ -221,3 +227,5 @@ form.addEventListener("submit", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("photo-count").textContent = PHOTOS.length;
+document.getElementById("video-count").textContent = VIDEOS.length;
