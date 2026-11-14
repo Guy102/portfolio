@@ -101,10 +101,10 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 .tile {
   break-inside: avoid; margin-bottom: 14px; position: relative; overflow: hidden;
   cursor: zoom-in; background: var(--bg-2); border: 0; padding: 0; width: 100%; display: block;
-  opacity: 0; transform: translateY(20px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  opacity: 0; transform: translateY(70px) scale(.94); filter: blur(10px);
+  transition: opacity 1.3s var(--ease), transform 1.3s var(--ease), filter 1.3s var(--ease);
 }
-.tile.is-in { opacity: 1; transform: none; }
+.tile.is-in { opacity: 1; transform: none; filter: none; }
 .tile.is-hidden { display: none; }
 .tile img { width: 100%; height: auto; transition: transform 1s var(--ease), filter .6s; }
 .tile:hover img { transform: scale(1.035); }
@@ -277,13 +277,13 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
   .reel-track { animation: none; }
   .reel-strip { overflow-x: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .tile { opacity: 1; transform: none; }
+  .tile { opacity: 1; transform: none; filter: none; }
 }
 
 /* פייד-אין בגלילה */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+.reveal { opacity: 0; transform: translateY(64px); filter: blur(8px); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease), filter 1.3s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* ===== ליטוש מובייל ===== */
 .wa-float { display: none; }
