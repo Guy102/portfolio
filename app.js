@@ -248,3 +248,18 @@ document.querySelectorAll(REVEAL).forEach((el, i) => {
   if (el.matches(".steps li")) el.style.transitionDelay = `${[...el.parentNode.children].indexOf(el) * 90}ms`;
   rio.observe(el);
 });
+
+// ===== כפתור וואטסאפ צף במובייל: מופיע אחרי התמונה העליונה, נעלם ליד אזור יצירת הקשר =====
+const wa = document.getElementById("wa-float");
+if (wa && CONTACT.whatsapp) {
+  wa.href = `https://wa.me/${CONTACT.whatsapp}`;
+  wa.innerHTML = ICONS.whatsapp;
+  const heroEl = document.querySelector(".hero"), contactEl = document.getElementById("contact");
+  const toggleWa = () => {
+    const pastHero = heroEl.getBoundingClientRect().bottom < 0;
+    const nearContact = contactEl.getBoundingClientRect().top < innerHeight * 0.8;
+    wa.classList.toggle("is-on", pastHero && !nearContact);
+  };
+  addEventListener("scroll", toggleWa, { passive: true });
+  toggleWa();
+} else if (wa) wa.remove();
