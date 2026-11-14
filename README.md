@@ -19,7 +19,8 @@
 
 ## להוסיף סרטון
 1. לדחוס ל-MP4 קטן עם תמונת שער (‏`-nostdin` חובה בלולאה, אחרת ffmpeg בולע את רשימת הקבצים):
-   `ffmpeg -nostdin -i src.mov -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)',fps=30" -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart video/vN.mp4`
+   `ffmpeg -nostdin -i src.mov -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)',fps=30" -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -dn -map_metadata -1 -movflags +faststart video/vN.mp4`
+   (`-dn` מוריד את ערוץ הנתונים שייצוא מ-Resolve מוסיף. רק MP4 ‏H.264, בלי WebM: הוא מתנגן בכל דפדפן, והקוד טוען קובץ אחד לכל סרטון.)
    `ffmpeg -nostdin -ss 1 -i video/vN.mp4 -frames:v 1 -q:v 4 video/vN.jpg`
 2. להוסיף שורה ל-`VIDEOS` ב-`app.js`. סרטון לרוחב מקבל `wide: true`.
 
