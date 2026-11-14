@@ -150,7 +150,7 @@ const vbVideo = document.getElementById("vb-video");
   b.setAttribute("aria-label", `צפייה: ${v.cap}`);
   if (copy) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
   b.innerHTML = `<video src="video/v${v.id}.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
-    <span class="reel-play" aria-hidden="true">▶</span><span class="reel-cap">${v.cap}</span>`;
+    <span class="reel-play" aria-hidden="true">▶</span>`;
   b.addEventListener("click", () => {
     vbVideo.src = `video/v${v.id}.mp4`;
     vbVideo.poster = `video/v${v.id}.jpg`;
