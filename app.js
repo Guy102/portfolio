@@ -79,9 +79,9 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
   });
-}, { rootMargin: "0px 0px -15% 0px" });
+}, { rootMargin: "0px 0px -10% 0px" });
 // השהיה מדורגת לפי עמודה, כדי שהתמונות באותה שורה יופיעו אחת אחרי השנייה
-grid.querySelectorAll(".tile").forEach((t, i) => { t.style.transitionDelay = `${(i % 3) * 140}ms`; });
+grid.querySelectorAll(".tile").forEach((t, i) => { t.style.transitionDelay = `${(i % 3) * 100}ms`; });
 grid.querySelectorAll(".tile").forEach((t) => io.observe(t));
 
 function refreshVisible() {
@@ -160,7 +160,7 @@ const vbVideo = document.getElementById("vb-video");
   strip.appendChild(b);
 });
 // מהירות קבועה של כ-50 פיקסלים בשנייה, בלי קשר לגודל המסך
-const setLoopSpeed = () => strip.style.setProperty("--loop-dur", `${strip.scrollWidth / 2 / 50}s`);
+const setLoopSpeed = () => strip.style.setProperty("--loop-dur", `${strip.scrollWidth / 2 / 80}s`);
 addEventListener("load", setLoopSpeed);
 addEventListener("resize", setLoopSpeed);
 setLoopSpeed();
@@ -244,7 +244,7 @@ const rio = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); }
   });
-}, { threshold: 0.12, rootMargin: "0px 0px -15% 0px" });
+}, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
 document.querySelectorAll(REVEAL).forEach((el, i) => {
   el.classList.add("reveal");
   if (el.matches(".steps li")) el.style.transitionDelay = `${[...el.parentNode.children].indexOf(el) * 90}ms`;
