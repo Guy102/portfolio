@@ -279,3 +279,8 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tile { opacity: 1; transform: none; }
 }
+
+/* פייד-אין בגלילה */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }

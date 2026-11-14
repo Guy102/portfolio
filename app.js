@@ -235,3 +235,16 @@ form.addEventListener("submit", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ===== פייד-אין בגלילה לכל חלקי העמוד =====
+const REVEAL = ".section-head, .reel-strip, .about-img, .about-text, .steps li, .statement > *, .contact-intro, .form, .footer";
+const rio = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(REVEAL).forEach((el, i) => {
+  el.classList.add("reveal");
+  if (el.matches(".steps li")) el.style.transitionDelay = `${[...el.parentNode.children].indexOf(el) * 90}ms`;
+  rio.observe(el);
+});
