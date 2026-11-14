@@ -70,7 +70,7 @@ PHOTOS.forEach((p) => {
   b.dataset.cat = p.cat;
   b.dataset.id = p.id;
   b.setAttribute("aria-label", `הגדלה: ${p.cap}`);
-  b.innerHTML = `<img src="img/thumb/p${p.id}.jpg" alt="${p.cap}" loading="lazy"><span class="tile-cap">${p.cap}</span>`;
+  b.innerHTML = `<img src="img/thumb/p${p.id}.jpg" alt="${p.cap}" loading="lazy">`;
   b.addEventListener("click", () => open(p.id));
   grid.appendChild(b);
 });
@@ -111,7 +111,7 @@ function show(i) {
   full.onload = () => { if (visible[current] === p) lbImg.src = full.src; };
   full.src = `img/full/p${p.id}.jpg`;
   lbImg.alt = p.cap;
-  lbCap.textContent = p.cap;
+  lbCap.textContent = "";
 }
 function open(id) {
   show(visible.findIndex((p) => p.id === id));
@@ -140,10 +140,13 @@ lb.addEventListener("touchend", (e) => {
 const strip = document.getElementById("reel-strip");
 const vbox = document.getElementById("vbox");
 const vbVideo = document.getElementById("vb-video");
-VIDEOS.forEach((v) => {
+// כל סרטון נכנס פעמיים: העותק השני ממשיך את הלולאה כך שאין רגע ריק
+[...VIDEOS, ...VIDEOS].forEach((v, i) => {
+  const copy = i >= VIDEOS.length;
   const b = document.createElement("button");
   b.className = "reel" + (v.wide ? " is-wide" : "");
   b.setAttribute("aria-label", `צפייה: ${v.cap}`);
+  if (copy) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
   b.innerHTML = `<video src="video/v${v.id}.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
     <span class="reel-play" aria-hidden="true">▶</span><span class="reel-cap">${v.cap}</span>`;
   b.addEventListener("click", () => {
@@ -154,6 +157,11 @@ VIDEOS.forEach((v) => {
   });
   strip.appendChild(b);
 });
+// מהירות קבועה של כ-50 פיקסלים בשנייה, בלי קשר לגודל המסך
+const setLoopSpeed = () => strip.style.setProperty("--loop-dur", `${strip.scrollWidth / 2 / 50}s`);
+addEventListener("load", setLoopSpeed);
+addEventListener("resize", setLoopSpeed);
+setLoopSpeed();
 // מנגנים בשקט רק את מה שעל המסך, כדי לא לטעון את כל הסרטונים בבת אחת
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vio = new IntersectionObserver((entries) => {
@@ -162,7 +170,7 @@ const vio = new IntersectionObserver((entries) => {
     if (e.isIntersecting && !reduceMotion) vid.play().catch(() => {});
     else vid.pause();
   });
-}, { threshold: 0.6 });
+}, { threshold: 0.3 });
 strip.querySelectorAll(".reel").forEach((r) => vio.observe(r));
 const closeV = () => vbox.close();
 vbox.querySelector(".lb-close").addEventListener("click", closeV);
@@ -227,5 +235,3 @@ form.addEventListener("submit", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("photo-count").textContent = PHOTOS.length;
-document.getElementById("video-count").textContent = VIDEOS.length;
