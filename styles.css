@@ -73,16 +73,30 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 .hero::after {
   content: ""; position: absolute; inset: 0;
   background:
+    radial-gradient(ellipse 95% 80% at 100% 100%, rgba(10,10,8,.94) 0%, rgba(10,10,8,.78) 40%, rgba(10,10,8,0) 80%),
     radial-gradient(ellipse at 50% 45%, rgba(10,10,8,0) 30%, rgba(10,10,8,.7) 100%),
-    linear-gradient(to top, rgba(10,10,8,.9) 0%, rgba(10,10,8,.2) 50%, rgba(10,10,8,.45) 100%);
+    linear-gradient(to top, rgba(10,10,8,.92) 0%, rgba(10,10,8,.3) 50%, rgba(10,10,8,.45) 100%);
 }
 .hero-text {
   position: absolute; z-index: 1; inset: auto var(--gutter) clamp(48px, 10vh, 110px) var(--gutter);
   animation: rise 1s .3s var(--ease) both;
 }
-.hero h1 { font-size: clamp(46px, 9vw, 128px); font-weight: 300; letter-spacing: -.01em; }
-.hero-link { display: inline-block; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-.hero-sub { margin-top: 18px; max-width: 46ch; color: #d8d3c9; font-size: clamp(16px, 1.6vw, 19px); }
+.hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 500 clamp(14px, 1.2vw, 16px) var(--sans); letter-spacing: 0; color: var(--accent);
+  margin-bottom: 22px;
+}
+.hero .eyebrow::before { content: ""; width: 36px; height: 2px; background: var(--accent); }
+.hero h1 {
+  font-size: clamp(52px, 9.5vw, 140px); font-weight: 900; line-height: .95; letter-spacing: -.02em;
+  color: #f6f2ea; text-shadow: 0 2px 30px rgba(0,0,0,.55);
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-link { display: inline-block; font-size: 16px; font-weight: 500; color: #f6f2ea; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.hero-sub {
+  margin-top: 26px; max-width: 44ch; color: #ece8df; font-weight: 400; line-height: 1.6;
+  font-size: clamp(17px, 1.7vw, 21px); text-shadow: 0 1px 14px rgba(0,0,0,.7);
+}
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 28px; }
 .hero-actions .btn { text-decoration: none; display: inline-block; }
 .count {
@@ -303,9 +317,9 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
   /* התמונה העליונה: מזיזים את הפריים כך שהאדם על הפסגה יהיה מעל הטקסט */
   .wall-plane { width: 240vw; height: 150vh; gap: 10px; }
   .wall-col img { margin-bottom: 10px; }
-  .hero::after { background: linear-gradient(to top, rgba(10,10,8,.92) 0%, rgba(10,10,8,.55) 32%, rgba(10,10,8,0) 58%, rgba(10,10,8,.3) 100%); }
-  .hero h1 { font-size: 48px; line-height: 1.05; }
-  .hero-sub { font-size: 16px; }
+  .hero::after { background: linear-gradient(to top, rgba(10,10,8,.96) 0%, rgba(10,10,8,.85) 40%, rgba(10,10,8,.35) 62%, rgba(10,10,8,.15) 80%, rgba(10,10,8,.4) 100%); }
+  .hero h1 { font-size: 54px; line-height: .98; }
+  .hero-sub { font-size: 17px; }
   .reels-hint { display: none; }
   .reels .section-head { margin-bottom: 24px; }
 
