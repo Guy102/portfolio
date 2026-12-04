@@ -1,3 +1,7 @@
+// קישור בלי # תמיד נפתח בראש העמוד (באנימציה), גם אם הדפדפן זוכר מיקום גלילה ישן
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!location.hash) addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" }));
+
 // ===== פרטי קשר — למלא כאן. שדה ריק = לא יוצג באתר =====
 const CONTACT = {
   whatsapp: "972543977665", // מספר בפורמט בינלאומי בלי + ובלי מקפים, למשל 972501234567
@@ -222,6 +226,7 @@ lb.addEventListener("touchend", (e) => {
 const strip = document.getElementById("reel-strip");
 const vbox = document.getElementById("vbox");
 const vbVideo = document.getElementById("vb-video");
+// ברצועה מנגנים תצוגה מקדימה קלה (v*-p.mp4: 8 שניות, 540p, בלי קול); המלא נטען רק בלחיצה
 // כל סרטון נכנס פעמיים: העותק השני ממשיך את הלולאה כך שאין רגע ריק
 [...VIDEOS, ...VIDEOS].forEach((v, i) => {
   const copy = i >= VIDEOS.length;
@@ -229,7 +234,7 @@ const vbVideo = document.getElementById("vb-video");
   b.className = "reel" + (v.wide ? " is-wide" : "");
   b.setAttribute("aria-label", `צפייה: ${v.cap}`);
   if (copy) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-  b.innerHTML = `<video src="video/v${v.id}.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
+  b.innerHTML = `<video src="video/v${v.id}-p.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
     <span class="reel-play" aria-hidden="true">▶</span>`;
   b.addEventListener("click", () => {
     vbVideo.src = `video/v${v.id}.mp4`;
