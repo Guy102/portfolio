@@ -7,6 +7,7 @@
 - `video/` — סרטונים דחוסים (`vN.mp4`) ותמונות שער (`vN.jpg`).
 - `app.js` — רשימת התמונות (`PHOTOS`), הסרטונים (`VIDEOS`), פרטי הקשר (`CONTACT`), הגלריה, הלייטבוקס והטופס.
 - `img/full` (2000px) ו-`img/thumb` (1000px) — התמונות המוקטנות.
+- `img/wall` (420px) — עותקים קטנים לקיר התמונות התלת-ממדי בפתיח: עמודות שזזות למעלה ולמטה על משטח מוטה, ונוטות קצת אחרי העכבר. הקוד בראש `app.js` (`COLS`, `PER`) והעיצוב ב-`.wall` ב-`styles.css`.
 
 ## לעדכן פרטי קשר
 ב-`app.js`, בראש הקובץ, למלא `whatsapp`, `email`, `instagram`. שדה ריק לא מוצג.
@@ -15,7 +16,8 @@
 ## להוסיף תמונה
 1. `sips -s format jpeg -s formatOptions 82 -Z 2000 SRC.jpg --out img/full/pN.jpg`
 2. `sips -s format jpeg -s formatOptions 75 -Z 1000 SRC.jpg --out img/thumb/pN.jpg`
-3. להוסיף שורה ל-`PHOTOS` ב-`app.js`.
+3. `sips -s format jpeg -s formatOptions 70 -Z 420 SRC.jpg --out img/wall/pN.jpg` (לקיר שבפתיח)
+4. להוסיף שורה ל-`PHOTOS` ב-`app.js`.
 
 ## להוסיף סרטון
 1. לדחוס ל-MP4 קטן עם תמונת שער (‏`-nostdin` חובה בלולאה, אחרת ffmpeg בולע את רשימת הקבצים):

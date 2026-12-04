@@ -64,6 +64,39 @@ const lbCap = document.getElementById("lb-cap");
 let visible = [];
 let current = 0;
 
+// ----- קיר התמונות בפתיח: עמודות נעות על משטח מוטה, נותן תחושת עומק -----
+(() => {
+  const wall = document.getElementById("wall");
+  if (!wall) return;
+  const ids = PHOTOS.map((p) => p.id);
+  const COLS = 12, PER = 14;
+  for (let c = 0; c < COLS; c++) {
+    const col = document.createElement("div");
+    col.className = "wall-col";
+    col.style.setProperty("--d", `${60 + (c * 13) % 40}s`);
+    const pick = [];
+    for (let i = 0; i < PER; i++) pick.push(ids[(c * 7 + i * 3) % ids.length]);
+    // פעמיים אותה רשימה, כדי שהלולאה תתחבר בלי קפיצה
+    [...pick, ...pick].forEach((id) => {
+      const im = new Image();
+      im.src = `img/wall/p${id}.jpg`; im.alt = ""; im.decoding = "async";
+      col.appendChild(im);
+    });
+    wall.appendChild(col);
+  }
+  // הטיה קלה אחרי העכבר
+  const hero = document.querySelector(".hero");
+  if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      wall.style.setProperty("--ry", `${x * 10}deg`);
+      wall.style.setProperty("--rx", `${26 - y * 8}deg`);
+    });
+    hero.addEventListener("pointerleave", () => { wall.style.removeProperty("--ry"); wall.style.removeProperty("--rx"); });
+  }
+})();
+
 // ----- גלריה -----
 PHOTOS.forEach((p) => {
   const b = document.createElement("button");
