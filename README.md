@@ -36,4 +36,6 @@
 `python3 -m http.server 8765` ואז http://localhost:8765
 
 ## פרסום
-האתר חי ב-https://guy102.github.io/portfolio/ (GitHub Pages מהענף main). כל `git push` מעדכן אותו תוך דקה-שתיים.
+האתר חי ב-https://guyvisuals.com (GitHub Pages מהענף main; הכתובת הישנה guy102.github.io/portfolio מפנה אליו). כל `git push` מעדכן אותו תוך דקה-שתיים.
+
+הדומיין רשום ב-Cloudflare. ב-DNS יש 4 רשומות A ל-@ (185.199.108-111.153) ו-CNAME ‏www → guy102.github.io, כולן "DNS only" (ענן אפור) כדי ש-GitHub ינפיק את תעודת ה-HTTPS. הקובץ `CNAME` בריפו מחזיק את שם הדומיין, ואסור למחוק אותו.
