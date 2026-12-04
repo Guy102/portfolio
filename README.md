@@ -32,3 +32,6 @@
 
 ## הרצה מקומית
 `python3 -m http.server 8765` ואז http://localhost:8765
+
+## פרסום
+האתר חי ב-https://guy102.github.io/portfolio/ (GitHub Pages מהענף main). כל `git push` מעדכן אותו תוך דקה-שתיים.
