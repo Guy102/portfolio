@@ -173,7 +173,7 @@ function applyFold() {
 function collapse(scroll) {
   expanded = false;
   applyFold();
-  if (scroll) document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+  if (scroll) smoothTo(document.getElementById("work"));
 }
 moreBtn.addEventListener("click", () => {
   if (expanded) return collapse(true);
@@ -310,3 +310,39 @@ if (wa && CONTACT.whatsapp) {
   addEventListener("scroll", toggleWa, { passive: true });
   toggleWa();
 } else if (wa) wa.remove();
+
+// ----- גלילה חלקה לקישורי עוגן: בקרה מלאה על המהירות, זהה בכל דפדפן -----
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+let scrollAnim = 0;
+function smoothTo(el) {
+  const navH = document.querySelector(".nav")?.offsetHeight || 0;
+  const start = scrollY;
+  const end = Math.max(0, el.getBoundingClientRect().top + scrollY - navH);
+  const dist = end - start;
+  if (reduceMotion || Math.abs(dist) < 2) return window.scrollTo(0, end);
+  const dur = Math.min(1400, 500 + Math.abs(dist) * 0.25);
+  const t0 = performance.now();
+  const html = document.documentElement;
+  html.style.scrollBehavior = "auto";
+  cancelAnimationFrame(scrollAnim);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, start + dist * easeInOut(t));
+    if (t < 1) scrollAnim = requestAnimationFrame(step);
+    else html.style.scrollBehavior = "";
+  };
+  scrollAnim = requestAnimationFrame(step);
+}
+// עוצרים את האנימציה אם המשתמש גולל בעצמו
+["wheel", "touchstart", "keydown"].forEach((ev) =>
+  addEventListener(ev, () => cancelAnimationFrame(scrollAnim), { passive: true })
+);
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener("click", (e) => {
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    smoothTo(el);
+    history.pushState(null, "", a.getAttribute("href"));
+  });
+});
