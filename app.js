@@ -255,44 +255,10 @@ direct.innerHTML = links.length
   ? links.map(([k, l, h, s]) => `<a href="${h}" target="_blank" rel="noopener"><span class="d-label"><span class="d-icon">${ICONS[k]}</span>${l}</span><small>${s}</small></a>`).join("")
   : `<p class="pending">פרטי הקשר יופיעו כאן בקרוב.</p>`;
 
-// ----- טופס -----
-const form = document.getElementById("form");
-const status = document.getElementById("status");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const via = e.submitter?.dataset.via || "whatsapp";
-  let ok = true;
-  form.querySelectorAll("[required]").forEach((el) => {
-    const bad = !el.value.trim();
-    el.classList.toggle("is-invalid", bad);
-    if (bad) ok = false;
-  });
-  if (!ok) { status.textContent = "חסרים שם, דרך לחזור אליכם או תיאור הצילום."; return; }
-
-  const d = Object.fromEntries(new FormData(form));
-  const text = [
-    `היי גיא, אני ${d.name}.`,
-    `סוג צילום: ${d.type}`,
-    `איך לחזור אליי: ${d.reach}`,
-    "",
-    d.msg,
-  ].filter((l, i) => l !== "" || i === 4).join("\n");
-
-  if (via === "whatsapp" && CONTACT.whatsapp) {
-    window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    status.textContent = "פתחנו לכם וואטסאפ עם ההודעה. נשאר רק ללחוץ שליחה.";
-  } else if (via === "email" && CONTACT.email) {
-    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("הזמנת צילום: " + d.type)}&body=${encodeURIComponent(text)}`;
-    status.textContent = "פתחנו לכם מייל עם ההודעה. נשאר רק ללחוץ שליחה.";
-  } else {
-    status.textContent = "הטופס עוד לא מחובר. פרטי הקשר יתווספו בקרוב.";
-  }
-});
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ===== פייד-אין בגלילה לכל חלקי העמוד =====
-const REVEAL = ".section-head, .reel-strip, .about-img, .about-text, .steps li, .statement > *, .contact-intro, .form, .footer";
+const REVEAL = ".section-head, .reel-strip, .about-img, .about-text, .steps li, .statement > *, .contact-intro, .footer";
 const rio = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); }
