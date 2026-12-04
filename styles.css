@@ -34,7 +34,7 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 /* ---------- nav ---------- */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 20;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: flex-end; align-items: center;
   padding: 18px var(--gutter);
   transition: background .4s var(--ease), padding .4s var(--ease);
 }
@@ -44,7 +44,6 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
   padding-block: 12px;
   border-bottom: 1px solid var(--line);
 }
-.brand { font-family: var(--serif); font-size: 22px; font-weight: 700; }
 .nav nav { display: flex; gap: clamp(14px, 3vw, 32px); align-items: center; font-size: 15px; }
 .nav nav a { opacity: .85; transition: opacity .2s; }
 .nav nav a:hover { opacity: 1; }
