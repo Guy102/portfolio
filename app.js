@@ -312,15 +312,18 @@ if (wa && CONTACT.whatsapp) {
 } else if (wa) wa.remove();
 
 // ----- גלילה חלקה לקישורי עוגן: בקרה מלאה על המהירות, זהה בכל דפדפן -----
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// easeInOutCubic על זמן מעוות: התחלה רכה, רוב הדרך מוקדם, וזנב האטה ארוך עד עצירה רכה
+const cubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const easeInOut = (t) => cubic(1 - (1 - t) * (1 - t));
 let scrollAnim = 0;
 function smoothTo(el) {
   const navH = document.querySelector(".nav")?.offsetHeight || 0;
   const start = scrollY;
-  const end = Math.max(0, el.getBoundingClientRect().top + scrollY - navH);
+  const maxY = document.documentElement.scrollHeight - innerHeight;
+  const end = Math.min(maxY, Math.max(0, el.getBoundingClientRect().top + scrollY - navH));
   const dist = end - start;
   if (reduceMotion || Math.abs(dist) < 2) return window.scrollTo(0, end);
-  const dur = Math.min(1400, 500 + Math.abs(dist) * 0.25);
+  const dur = Math.min(1700, 600 + Math.abs(dist) * 0.25);
   const t0 = performance.now();
   const html = document.documentElement;
   html.style.scrollBehavior = "auto";
