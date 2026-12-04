@@ -19,6 +19,8 @@
 3. `sips -s format jpeg -s formatOptions 70 -Z 420 SRC.jpg --out img/wall/pN.jpg` (לקיר שבפתיח)
 4. להוסיף שורה ל-`PHOTOS` ב-`app.js`.
 
+תמונה מתוך סרטון (כמו p37–p54, מהמסעדה, הבר והאירוע): `ffmpeg -nostdin -ss SEC -i SRC.mp4 -frames:v 1 -q:v 2 SRC.jpg`, ואז שלבים 1–4. לבחור פריים חד, בלי טשטוש תנועה.
+
 ## להוסיף סרטון
 1. לדחוס ל-MP4 קטן עם תמונת שער (‏`-nostdin` חובה בלולאה, אחרת ffmpeg בולע את רשימת הקבצים):
    `ffmpeg -nostdin -i src.mov -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)',fps=30" -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -dn -map_metadata -1 -movflags +faststart video/vN.mp4`
