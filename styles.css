@@ -91,10 +91,6 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
   min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px;
   font: 500 14px var(--sans); background: var(--ink); color: var(--bg); translate: 0 -4px;
 }
-.hero-caption {
-  position: absolute; z-index: 1; left: var(--gutter); bottom: 22px;
-  font-size: 12px; letter-spacing: .14em; color: var(--muted);
-}
 @keyframes heroIn { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
