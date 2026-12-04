@@ -106,7 +106,7 @@ let current = 0;
   }
   // הלולאה זזה בדיוק חצי עמודה ואז מתחילה מחדש, אז שני החצאים חייבים להיות זהים
   // וכל חצי ארוך מהמשטח; אחרת בסוף הסיבוב רואים חור וקפיצה (קרה בטלפון, שם התמונות קטנות)
-  let reps = 0;
+  let reps = 0, lastW = 0;
   function fill() {
     const gap = parseFloat(getComputedStyle(wall).columnGap) || GAP;
     const colW = (wall.offsetWidth - gap * (COLS - 1)) / COLS;
@@ -124,7 +124,8 @@ let current = 0;
     });
   }
   fill();
-  addEventListener("resize", fill);
+  // רק כשהרוחב באמת משתנה (בטלפון שורת הכתובת משנה רק את הגובה בזמן גלילה)
+addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fill(); } });
   // הטיה קלה אחרי העכבר
   const hero = document.querySelector(".hero");
   if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -262,7 +263,19 @@ const vbVideo = document.getElementById("vb-video");
   strip.appendChild(b);
 });
 // מהירות קבועה של כ-50 פיקסלים בשנייה, בלי קשר לגודל המסך
-const setLoopSpeed = () => strip.style.setProperty("--loop-dur", `${strip.scrollWidth / 2 / 80}s`);
+// בטלפון, גלילה מסתירה ומחזירה את שורת הכתובת וזה נחשב "שינוי גודל"; שינוי משך באמצע ריצה מקפיץ את הפס,
+// לכן שומרים את הנקודה היחסית שבה הפס נמצא ומחזירים אותו אליה אחרי העדכון
+let loopDur = 0;
+const setLoopSpeed = () => {
+  const dur = Math.round((strip.scrollWidth / 2 / 80) * 1000);
+  if (!dur || Math.abs(dur - loopDur) < 50) return;
+  const anim = strip.getAnimations()[0];
+  const frac = anim && loopDur ? (anim.currentTime % loopDur) / loopDur : 0;
+  loopDur = dur;
+  strip.style.setProperty("--loop-dur", `${dur}ms`);
+  const next = strip.getAnimations()[0];
+  if (next && frac) next.currentTime = frac * dur;
+};
 addEventListener("load", setLoopSpeed);
 addEventListener("resize", setLoopSpeed);
 setLoopSpeed();
