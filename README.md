@@ -27,7 +27,7 @@
    (`-dn` מוריד את ערוץ הנתונים שייצוא מ-Resolve מוסיף. רק MP4 ‏H.264, בלי WebM: הוא מתנגן בכל דפדפן, והקוד טוען קובץ אחד לכל סרטון.)
    `ffmpeg -nostdin -ss 1 -i video/vN.mp4 -frames:v 1 -q:v 4 video/vN.jpg`
    תצוגה מקדימה לרצועה (קלה, בלי קול; האתר טוען אותה במקום המלא):
-   `ffmpeg -t 8 -i video/vN.mp4 -an -vf "scale='if(gt(iw,ih),-2,540)':'if(gt(iw,ih),540,-2)',fps=24" -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart video/vN-p.mp4`
+   `ffmpeg -t 8 -i video/vN.mp4 -an -vf "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)',fps=30" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart video/vN-p.mp4`
 2. להוסיף שורה ל-`VIDEOS` ב-`app.js`. סרטון לרוחב מקבל `wide: true`.
 
 הסרטונים מתנגנים בשקט רק כשהם על המסך. לחיצה פותחת חלון צפייה עם סאונד.
