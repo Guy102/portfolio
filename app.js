@@ -93,21 +93,37 @@ let current = 0;
   const wall = document.getElementById("wall");
   if (!wall) return;
   const ids = PHOTOS.map((p) => p.id);
-  const COLS = 12, PER = 14;
+  const COLS = 12, PER = 14, GAP = 16;
+  const picks = [];
   for (let c = 0; c < COLS; c++) {
     const col = document.createElement("div");
     col.className = "wall-col";
     col.style.setProperty("--d", `${60 + (c * 13) % 40}s`);
     const pick = [];
     for (let i = 0; i < PER; i++) pick.push(ids[(c * 7 + i * 3) % ids.length]);
-    // פעמיים אותה רשימה, כדי שהלולאה תתחבר בלי קפיצה
-    [...pick, ...pick].forEach((id) => {
-      const im = new Image();
-      im.src = `img/wall/p${id}.jpg`; im.alt = ""; im.decoding = "async";
-      col.appendChild(im);
-    });
+    picks.push(pick);
     wall.appendChild(col);
   }
+  // הלולאה זזה בדיוק חצי עמודה ואז מתחילה מחדש, אז שני החצאים חייבים להיות זהים
+  // וכל חצי ארוך מהמשטח; אחרת בסוף הסיבוב רואים חור וקפיצה (קרה בטלפון, שם התמונות קטנות)
+  let reps = 0;
+  function fill() {
+    const colW = (wall.offsetWidth - GAP * (COLS - 1)) / COLS;
+    const setH = PER * (colW * 0.75 + GAP);
+    const need = Math.max(1, Math.ceil((wall.offsetHeight * 1.25) / setH));
+    if (need === reps) return;
+    reps = need;
+    [...wall.children].forEach((col, c) => {
+      const half = Array.from({ length: reps }, () => picks[c]).flat();
+      col.replaceChildren(...[...half, ...half].map((id) => {
+        const im = new Image();
+        im.src = `img/wall/p${id}.jpg`; im.alt = ""; im.decoding = "async";
+        return im;
+      }));
+    });
+  }
+  fill();
+  addEventListener("resize", fill);
   // הטיה קלה אחרי העכבר
   const hero = document.querySelector(".hero");
   if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
