@@ -252,7 +252,9 @@ const vbVideo = document.getElementById("vb-video");
   b.className = "reel" + (v.wide ? " is-wide" : "");
   b.setAttribute("aria-label", `צפייה: ${v.cap}`);
   if (copy) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-  b.innerHTML = `<video src="video/v${v.id}-p.mp4" poster="video/v${v.id}.jpg" muted loop playsinline preload="none"></video>
+  // התמונה יושבת מתחת לסרטון: באייפון הפוסטר נעלם ברגע שמתחילים לנגן, והסרטון נחשף רק כשהוא באמת מתנגן
+  b.innerHTML = `<img class="reel-poster" src="video/v${v.id}.jpg" alt="" decoding="async">
+    <video src="video/v${v.id}-p.mp4" muted loop playsinline preload="none"></video>
     <span class="reel-play" aria-hidden="true">▶</span>`;
   b.addEventListener("click", () => {
     vbVideo.src = `video/v${v.id}.mp4`;
@@ -260,6 +262,8 @@ const vbVideo = document.getElementById("vb-video");
     vbox.showModal();
     vbVideo.play().catch(() => {});
   });
+  const vid = b.querySelector("video");
+  vid.addEventListener("playing", () => b.classList.add("is-playing"));
   strip.appendChild(b);
 });
 // מהירות קבועה של כ-50 פיקסלים בשנייה, בלי קשר לגודל המסך
@@ -287,7 +291,7 @@ const vio = new IntersectionObserver((entries) => {
     if (e.isIntersecting && !reduceMotion) vid.play().catch(() => {});
     else vid.pause();
   });
-}, { threshold: 0.3 });
+}, { threshold: 0, rootMargin: "0px 60% 0px 60%" }); // מתחילים לטעון קצת לפני שהסרטון נכנס למסך
 strip.querySelectorAll(".reel").forEach((r) => vio.observe(r));
 const closeV = () => vbox.close();
 vbox.querySelector(".lb-close").addEventListener("click", closeV);
