@@ -203,7 +203,8 @@ h2 { font-size: clamp(32px, 4.5vw, 54px); }
 .steps p { color: var(--muted); font-size: 15px; max-width: 30ch; }
 
 /* ---------- statement ---------- */
-.statement { padding: clamp(80px, 14vw, 180px) var(--gutter); border-top: 1px solid var(--line); }
+.statement { padding: clamp(80px, 14vw, 180px) var(--gutter); border-top: 1px solid var(--line); text-align: center; }
+.statement p { margin-inline: auto; }
 .statement p {
   font: 400 clamp(30px, 4.6vw, 64px)/1.15 var(--serif); max-width: 20ch; margin-bottom: 36px;
 }
