@@ -154,8 +154,34 @@ document.querySelectorAll(".chip").forEach((chip) => {
       t.classList.toggle("is-hidden", f !== "all" && t.dataset.cat !== f);
     });
     refreshVisible();
+    collapse(false);
   });
 });
+
+// ----- קיפול: מציגים רק כמה תמונות, והשאר נפתח בכפתור -----
+const moreBtn = document.getElementById("more");
+const fold = () => (matchMedia("(max-width: 820px)").matches ? 6 : 9);
+let expanded = false;
+function applyFold() {
+  const shown = [...grid.querySelectorAll(".tile:not(.is-hidden)")];
+  shown.forEach((t, i) => t.classList.toggle("is-extra", !expanded && i >= fold()));
+  grid.querySelectorAll(".tile.is-hidden").forEach((t) => t.classList.remove("is-extra"));
+  moreBtn.hidden = shown.length <= fold();
+  moreBtn.textContent = expanded ? "פחות" : `לכל העבודות (${shown.length})`;
+  moreBtn.setAttribute("aria-expanded", expanded);
+}
+function collapse(scroll) {
+  expanded = false;
+  applyFold();
+  if (scroll) document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+}
+moreBtn.addEventListener("click", () => {
+  if (expanded) return collapse(true);
+  expanded = true;
+  applyFold();
+});
+matchMedia("(max-width: 820px)").addEventListener("change", applyFold);
+applyFold();
 
 // ----- לייטבוקס -----
 function show(i) {
