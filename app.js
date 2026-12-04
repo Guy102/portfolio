@@ -108,8 +108,9 @@ let current = 0;
   // וכל חצי ארוך מהמשטח; אחרת בסוף הסיבוב רואים חור וקפיצה (קרה בטלפון, שם התמונות קטנות)
   let reps = 0;
   function fill() {
-    const colW = (wall.offsetWidth - GAP * (COLS - 1)) / COLS;
-    const setH = PER * (colW * 0.75 + GAP);
+    const gap = parseFloat(getComputedStyle(wall).columnGap) || GAP;
+    const colW = (wall.offsetWidth - gap * (COLS - 1)) / COLS;
+    const setH = PER * (colW * 0.75 + gap);
     const need = Math.max(1, Math.ceil((wall.offsetHeight * 1.25) / setH));
     if (need === reps) return;
     reps = need;
