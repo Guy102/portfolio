@@ -124,6 +124,14 @@ let current = 0;
     });
   }
   fill();
+  // ספלאש: יורד כשכל תמונות הקיר (כל אחת פעם אחת) נטענו, ולכל היותר אחרי 1.8 שניות
+  const done = () => document.documentElement.classList.add("loaded");
+  const seen = new Set(), waits = [];
+  wall.querySelectorAll("img").forEach((im) => {
+    if (seen.has(im.src)) return; seen.add(im.src);
+    waits.push(im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+  });
+  Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 1800))]).then(done);
   // רק כשהרוחב באמת משתנה (בטלפון שורת הכתובת משנה רק את הגובה בזמן גלילה)
 addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fill(); } });
   // הטיה קלה אחרי העכבר
