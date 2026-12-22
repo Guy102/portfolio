@@ -66,6 +66,8 @@ const PHOTOS = [
 
 // ===== סרטונים. wide = סרטון לרוחב =====
 const VIDEOS = [
+  { id: 14, cap: "NIKO, סנדוויץ' שופ" },
+  { id: 15, cap: "NIKO, הכריכים" },
   { id: 12, cap: "Simple, כריך מההתחלה" },
   { id: 1,  cap: "2025 במבט אחד", wide: true },
   { id: 11, cap: "אירוע בין הכרמים" },
